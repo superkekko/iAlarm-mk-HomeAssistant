@@ -1,58 +1,56 @@
-<p align="center"><img src="custom_components/ialarm-mk/brand/icon@2x.png" width="160" alt="iAlarm-MK"></p>
+<p align="center"><img src="custom_components/ialarm-mk/brand/icon@2x.png" width="160" alt="iAlarm MK"></p>
 
-🇮🇹 Italiano · [🇬🇧 English](README.en.md)
+🇬🇧 English · [🇮🇹 Italiano](README.it.md)
 
-# iAlarm-MK per Home Assistant
+# iAlarm MK for Home Assistant
 
-Integrazione personalizzata per le centrali antifurto **iAlarm-MK** (app *MyAlarm*): pannello allarme, stato di tutti i
-sensori, messaggi della centrale decodificati, registro eventi e controllo dello stato di salute dei sensori
-(batteria scarica, sensori che non comunicano). Comunicazione tramite il cloud della centrale, con aggiornamenti
-in tempo reale (push).
+Custom integration for **iAlarm MK** alarm panels (**iAlarm MK** app): alarm control panel, status of every sensor,
+decoded panel messages, event log and sensor health monitoring (low battery, sensors that stopped responding).
+It talks to the panel through its cloud, with real-time (push) updates.
 
-> Progetto non ufficiale e non affiliato al produttore. Nome e logo iAlarm-MK appartengono ai rispettivi proprietari.
+> Unofficial project, not affiliated with the manufacturer. The iAlarm MK name and logo belong to their owners.
 
-## Installazione
+## Installation
 
-**HACS (repository personalizzato)** — HACS → ⋮ → *Repository personalizzati* → aggiungi
-`https://github.com/superkekko/ialarm-mk-homeassistant` come *Integrazione*, installa e riavvia Home Assistant.
+**HACS (custom repository)** — HACS → ⋮ → *Custom repositories* → add
+`https://github.com/superkekko/ialarm-mk-homeassistant` as an *Integration*, install it and restart Home Assistant.
 
-**Manuale** — copia la cartella `custom_components/ialarm-mk` in `config/custom_components/` e riavvia.
+**Manual** — copy the `custom_components/ialarm-mk` folder into `config/custom_components/` and restart.
 
-Poi: *Impostazioni → Dispositivi e servizi → Aggiungi integrazione → iAlarm-MK*, inserendo l'**ID centralina** e la
-password dell'app. Per vedere i sensori lascia attiva l'opzione **«Controlla lo stato sensori»** (modificabile in seguito
-dalle opzioni dell'integrazione).
+Then: *Settings → Devices & services → Add integration → iAlarm-MK* (the integration is listed as “iAlarm-MK”), entering the **panel ID** and the password of the iAlarm MK app.
+To see the sensors keep **"Monitor sensors status"** enabled (it can be changed later from the integration options).
 
-## Cosa ottieni
+## What you get
 
-| Entità | Descrizione |
+| Entity | Description |
 |---|---|
-| Pannello allarme `iAlarm-MK` | Pannello allarme (inserimento totale/parziale, disinserimento). Attributi: zone aperte, in allarme, con batteria scarica, ultimo evento |
-| `binary_sensor.ialarmmk_<zona>_<id>` | Una per sensore: aperto/chiuso. Lo stato completo (Chiuso, Aperto, Allarme, Non comunica, Esclusa, Batteria scarica) è nell'attributo `status_text`, con i flag decodificati (`open`, `alarm`, `bypassed`, `low_battery`, `lost`, `raw_state`, `zone_number`) |
-| `binary_sensor.<zona>_batteria` | Batteria scarica del sensore (diagnostica) |
-| `sensor.ialarmmk_sensors_summary` | Riepilogo a colpo d'occhio («Tutto chiuso», «1 aperti, 1 batteria scarica»), con tabella `markdown` pronta per Lovelace |
-| `sensor.ialarmmk_last_event` | Ultimo messaggio ricevuto dalla centrale, decodificato (italiano/inglese), con gli ultimi 20 eventi |
-| `sensor.ialarmmk_event_log` | Registro eventi memorizzato nella centrale (lo stesso elenco dell'app), con zona/utente |
-| `sensor.ialarmmk_sensor_health` | Sensori con problemi: giorni consecutivi senza comunicazione, batteria scarica |
-| `sensor.ialarmmk_diagnostics` | Stato del collegamento con la centrale, ultimo errore, versione e configurazione della centrale |
-| `switch.ialarmmk_<zona>_<id>_bypass` | *Sperimentale, disabilitato di default.* Esclusione della zona |
+| `iAlarm-MK` alarm panel | Alarm control panel (arm away/home, disarm). Attributes: open zones, zones in alarm, zones with low battery, last event |
+| `binary_sensor.ialarmmk_<zone>_<id>` | One per sensor: open/closed. The full status (Closed, Open, Alarm, Not responding, Bypassed, Low battery) is in the `status_text` attribute, together with decoded flags (`open`, `alarm`, `bypassed`, `low_battery`, `lost`, `raw_state`, `zone_number`) |
+| `binary_sensor.<zone>_battery` | Sensor low battery (diagnostic) |
+| `sensor.ialarmmk_sensors_summary` | At-a-glance summary ("All closed", "1 open, 1 low battery") with a ready-made `markdown` table for Lovelace |
+| `sensor.ialarmmk_last_event` | Last message received from the panel, decoded (Italian/English), plus the last 20 events |
+| `sensor.ialarmmk_event_log` | Event log stored in the panel (the same list as the app), with zone/user |
+| `sensor.ialarmmk_sensor_health` | Sensors with problems: consecutive days without communication, low battery |
+| `sensor.ialarmmk_diagnostics` | Connection status with the panel, last error, panel version and configuration |
+| `switch.ialarmmk_<zone>_<id>_bypass` | *Experimental, disabled by default.* Zone bypass |
 
-Il registro è disponibile anche come azione: `ialarm_mk.get_log` (Strumenti per sviluppatori → Azioni), che restituisce le righe decodificate.
+The log is also available as an action: `ialarm_mk.get_log` (Developer tools → Actions), returning the decoded rows.
 
-### Card Lovelace
+### Lovelace card
 
 ```yaml
 type: markdown
-title: Sensori antifurto
+title: Alarm sensors
 content: >
   **{{ states('sensor.ialarmmk_sensors_summary') }}**
 
   {{ state_attr('sensor.ialarmmk_sensors_summary', 'markdown') }}
 ```
 
-### Messaggi della centrale come trigger
+### Panel messages as triggers
 
-Ogni messaggio ricevuto genera l'evento `ialarm-mk_event` con `category` (`alarm`, `tamper`, `fire`, `medical`, `panic`,
-`trouble`, `battery`, `power`, `comm`, `arm`, `disarm`, `bypass`, `test`, `info`), `description`, `cid` e i dati grezzi:
+Every message received fires the `ialarm-mk_event` event with `category` (`alarm`, `tamper`, `fire`, `medical`, `panic`,
+`trouble`, `battery`, `power`, `comm`, `arm`, `disarm`, `bypass`, `test`, `info`), `description`, `cid` and the raw data:
 
 ```yaml
 trigger:
@@ -63,21 +61,20 @@ trigger:
 action:
   - service: notify.notify
     data:
-      message: "Antifurto: {{ trigger.event.data.description }}"
+      message: "Alarm: {{ trigger.event.data.description }}"
 ```
 
-Sono decodificati oltre 150 codici Contact ID (intrusione, incendio, panico, gas, acqua, manomissione, mancanza rete,
-batteria, perdita comunicazione sensori, inserimenti/disinserimenti, esclusioni, test) con il relativo ripristino.
+More than 150 Contact ID codes are decoded (burglary, fire, panic, gas, water, tamper, AC loss, battery, sensor
+communication loss, arming/disarming, bypass, tests) including their restore events.
 
-### Salute dei sensori
+### Sensor health
 
-La centrale verifica i sensori una volta al giorno. L'integrazione conta i giorni consecutivi di «perdita comunicazione»
-dal registro e apre una segnalazione in **Impostazioni → Riparazioni** dopo 3 giorni (o in caso di batteria scarica);
-si chiude da sola quando il sensore torna a rispondere. Un sensore che non risponde per giorni è tipicamente a batteria
-esaurita. Notifica sul telefono:
+The panel checks every sensor once a day. The integration counts consecutive "sensor communication loss" days from the
+log and opens an issue under **Settings → Repairs** after 3 days (or on low battery); it closes by itself when the sensor
+responds again. A sensor that is silent for days usually has a dead battery. Phone notification:
 
 ```yaml
-alias: Antifurto - sensore con problemi
+alias: Alarm - sensor problem
 trigger:
   - platform: numeric_state
     entity_id: sensor.ialarmmk_sensor_health
@@ -85,30 +82,30 @@ trigger:
 action:
   - service: notify.notify
     data:
-      title: Antifurto
+      title: Alarm
       message: "{{ state_attr('sensor.ialarmmk_sensor_health', 'summary') }}"
 ```
 
-## Note
+## Notes
 
-* Il significato dei bit di stato delle zone è dedotto dal comportamento della libreria: controlla `raw_state` mentre
-  apri e chiudi un sensore, e segnala eventuali differenze aprendo una issue.
-* I giorni di perdita comunicazione sono calcolati sulle ultime 100 righe del registro, quindi sono un minimo.
-* Gli switch di esclusione zona sono sperimentali e non sono stati verificati su tutte le centrali.
-* Il dominio dell'azione è `ialarm_mk` (con underscore) perché il dominio dell'integrazione contiene un trattino.
+* The meaning of the zone state bits is inferred from the library's behavior: check `raw_state` while opening and
+  closing a sensor, and open an issue if you see differences.
+* Days of communication loss are computed from the last 100 log rows, so they are a minimum.
+* The zone bypass switches are experimental and have not been verified on every panel.
+* The action domain is `ialarm_mk` (with an underscore) because the integration domain contains a hyphen.
 
-## Contribuire
+## Contributing
 
-Il ramo `main` è protetto: le modifiche arrivano tramite **pull request** e richiedono l'approvazione del proprietario (vedi `.github/CODEOWNERS` e `.github/ruleset-main.json`).
-Apri una *issue* per bug o richieste, allegando i log di debug (`logger: custom_components.ialarm-mk: debug`) senza
-password o ID centralina.
+The `main` branch is protected: changes come through **pull requests** and need the owner's approval (see
+`.github/CODEOWNERS` and `.github/ruleset-main.json`). Open an *issue* for bugs or requests, attaching debug logs
+(`logger: custom_components.ialarm-mk: debug`) without password or panel ID.
 
-## Licenza e crediti
+## License and credits
 
-* Codice dell'integrazione: **MIT** — © 2025 ServiceA3, © 2026 superkekko (modifiche). Vedi [LICENSE](LICENSE).
-* Libreria `custom_components/ialarm-mk/libpyialarmmk`: **GNU GPL v3** — © 2022 ServiceA3, © 2018 Andrea Tuccia, con
-  modifiche del 2026. Vedi [la licenza](custom_components/ialarm-mk/libpyialarmmk/LICENSE). Poiché l'integrazione include
-  e usa questa libreria, la distribuzione dell'insieme deve rispettare anche i termini della GPLv3 (conservare le note di
-  copyright e le licenze, indicare le modifiche, rendere disponibile il sorgente).
-* Il logo iAlarm-MK è marchio dei rispettivi titolari ed è usato solo per identificare il prodotto; non è coperto dalle
-  licenze sopra.
+* Integration code: **MIT** — © 2025 ServiceA3, © 2026 superkekko (modifications). See [LICENSE](LICENSE).
+* Library `custom_components/ialarm-mk/libpyialarmmk`: **GNU GPL v3** — © 2022 ServiceA3, © 2018 Andrea Tuccia, with
+  2026 modifications. See [the license](custom_components/ialarm-mk/libpyialarmmk/LICENSE). Since the integration
+  bundles and uses this library, distributing the whole must also comply with the GPLv3 (keep copyright notices and
+  licenses, state changes, make the source available).
+* The iAlarm MK logo is a trademark of its owners and is used only to identify the product; it is not covered by the
+  licenses above.
