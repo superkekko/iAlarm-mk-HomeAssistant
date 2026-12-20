@@ -1,0 +1,77 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "Il dispositivo è già configurato"
+    },
+    "error": {
+      "cannot_connect": "Impossibile connettersi",
+      "unknown": "Errore imprevisto"
+    },
+    "step": {
+      "user": {
+        "data": {
+          "host": "Host",
+          "password": "Password",
+          "port": "Porta",
+          "username": "ID Centralina",
+          "code_disarm_required": "Richiedi codice di disarmo",
+          "sensor_install_enabled": "Controlla lo stato sensori",
+          "missing_code": "Il codice è obbligatorio se si richiede il codice per disarmare"
+        }
+      },
+      "code": {
+        "data": {
+          "code": "Codice di disarmo"
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "code_disarm_required": "Richiedi codice di disarmo",
+          "sensor_install_enabled": "Controlla stato sensori centralina"
+        }
+      },
+      "code": {
+        "data": {
+          "code": "Codice di disarmo"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "zone_status": {
+        "state": {
+          "alarm": "Allarme",
+          "open": "Aperto",
+          "lost": "Non comunica",
+          "bypassed": "Esclusa",
+          "low_battery": "Batteria scarica",
+          "closed": "Chiuso",
+          "inactive": "Non attiva",
+          "unknown": "Sconosciuto"
+        }
+      },
+      "diagnostics": {
+        "state": {
+          "ok": "OK",
+          "degraded": "Problemi di comunicazione",
+          "down": "Centrale non raggiungibile"
+        }
+      }
+    }
+  },
+  "issues": {
+    "sensor_lost": {
+      "title": "Sensore {name} non comunica",
+      "description": "La centrale non riceve più il sensore «{name}» (zona {zone}) da {days} giorni consecutivi (ultimo controllo fallito: {last}). La centrale verifica i sensori una volta al giorno: se persiste da giorni è tipicamente una batteria esaurita o un sensore fuori portata."
+    },
+    "sensor_low_battery": {
+      "title": "Batteria scarica: {name}",
+      "description": "Il sensore «{name}» (zona {zone}) segnala batteria scarica. Sostituire la batteria."
+    }
+  }
+}

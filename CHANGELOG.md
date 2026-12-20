@@ -1,0 +1,9 @@
+# Changelog
+
+## 1.1.0
+- Stato zone decodificato (aperta, allarme, esclusa, batteria scarica, non comunica) e correzione dei valori 17/25.
+- Riepilogo sensori, sensore batteria per zona, ultimo evento, registro della centrale, diagnostica, salute dei sensori.
+- Decodifica di oltre 150 codici Contact ID ed evento `ialarm-mk_event` sul bus di Home Assistant.
+- Segnalazioni in Riparazioni per sensori che non comunicano da giorni o con batteria scarica.
+- Azione `ialarm_mk.get_log`; switch sperimentali di esclusione zona; logo e icona.
+- Correzioni: I/O non bloccante all'avvio, ritento se il cloud non risponde, pulizia entità, timeout, riconnessione push.

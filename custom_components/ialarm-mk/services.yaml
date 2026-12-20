@@ -1,0 +1,3 @@
+get_log:
+  name: Leggi registro centrale
+  description: Restituisce il registro eventi memorizzato dalla centrale (formato grezzo).

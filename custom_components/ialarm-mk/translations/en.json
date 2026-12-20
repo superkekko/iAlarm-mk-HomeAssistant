@@ -1,0 +1,78 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "Device is already configured"
+    },
+    "error": {
+      "cannot_connect": "Failed to connect",
+      "timeout": "Timeout establishing connection",
+      "unknown": "Unexpected error",
+      "missing_code": "A code is required when the disarm code is enabled"
+    },
+    "step": {
+      "user": {
+        "data": {
+          "host": "Host",
+          "password": "Password",
+          "port": "Port",
+          "username": "Username",
+          "code_disarm_required": "Require disarm code",
+          "sensor_install_enabled": "Monitor sensors status"
+        }
+      },
+      "code": {
+        "data": {
+          "code": "Disarm code"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "zone_status": {
+        "state": {
+          "alarm": "Alarm",
+          "open": "Open",
+          "lost": "Not responding",
+          "bypassed": "Bypassed",
+          "low_battery": "Low battery",
+          "closed": "Closed",
+          "inactive": "Not in use",
+          "unknown": "Unknown"
+        }
+      },
+      "diagnostics": {
+        "state": {
+          "ok": "OK",
+          "degraded": "Communication problems",
+          "down": "Panel unreachable"
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "code_disarm_required": "Require disarm code",
+          "sensor_install_enabled": "Monitor panel sensors status"
+        }
+      },
+      "code": {
+        "data": {
+          "code": "Disarm code"
+        }
+      }
+    }
+  },
+  "issues": {
+    "sensor_lost": {
+      "title": "Sensor {name} not responding",
+      "description": "The panel has not heard sensor “{name}” (zone {zone}) for {days} consecutive days (last failed check: {last}). The panel checks sensors once a day: if this persists it is typically a dead battery or a sensor out of range."
+    },
+    "sensor_low_battery": {
+      "title": "Low battery: {name}",
+      "description": "Sensor “{name}” (zone {zone}) reports a low battery. Replace the battery."
+    }
+  }
+}

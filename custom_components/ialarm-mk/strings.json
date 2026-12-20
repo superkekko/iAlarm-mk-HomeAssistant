@@ -1,0 +1,55 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "data": {
+          "host": "[%key:common::config_flow::data::host%]",
+          "port": "[%key:common::config_flow::data::port%]",
+          "username": "[%key:common::config_flow::data::username%]",
+          "password": "[%key:common::config_flow::data::password%]"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "[%key:common::config_flow::error::cannot_connect%]",
+      "timeout": "[%key:common::config_flow::error::timeout_connect%]",
+      "unknown": "[%key:common::config_flow::error::unknown%]"
+    },
+    "abort": {
+      "already_configured": "[%key:common::config_flow::abort::already_configured_device%]"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "zone_status": {
+        "state": {
+          "alarm": "Alarm",
+          "open": "Open",
+          "lost": "Not responding",
+          "bypassed": "Bypassed",
+          "low_battery": "Low battery",
+          "closed": "Closed",
+          "inactive": "Not in use",
+          "unknown": "Unknown"
+        }
+      },
+      "diagnostics": {
+        "state": {
+          "ok": "OK",
+          "degraded": "Communication problems",
+          "down": "Panel unreachable"
+        }
+      }
+    }
+  },
+  "issues": {
+    "sensor_lost": {
+      "title": "Sensor {name} not responding",
+      "description": "The panel has not heard sensor “{name}” (zone {zone}) for {days} consecutive days (last failed check: {last}). The panel checks sensors once a day: if this persists it is typically a dead battery or a sensor out of range."
+    },
+    "sensor_low_battery": {
+      "title": "Low battery: {name}",
+      "description": "Sensor “{name}” (zone {zone}) reports a low battery. Replace the battery."
+    }
+  }
+}
