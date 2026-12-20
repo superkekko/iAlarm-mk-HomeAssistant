@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Compile Python files
+        run: python -m compileall -q custom_components
+      - name: Validate JSON files
+        run: |
+          python - <<'PY'
+          import glob, json
+          files = glob.glob("custom_components/**/*.json", recursive=True) + ["hacs.json"]
+          for f in files:
+              json.load(open(f, encoding="utf-8"))
+          print(f"{len(files)} JSON files OK")
+          PY

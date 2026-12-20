@@ -1,0 +1,10 @@
+version: 2
+updates:
+  # Aggiorna le GitHub Actions usate nei workflow (solo minor e patch, niente major)
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
