@@ -1,5 +1,7 @@
 <p align="center"><img src="custom_components/ialarm-mk/brand/icon@2x.png" width="160" alt="iAlarm-MK"></p>
 
+🇮🇹 Italiano · [🇬🇧 English](README.en.md)
+
 # iAlarm-MK per Home Assistant
 
 Integrazione personalizzata per le centrali antifurto **iAlarm-MK** (app *MyAlarm*): pannello allarme, stato di tutti i
