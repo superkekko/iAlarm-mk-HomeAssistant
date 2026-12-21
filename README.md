@@ -86,6 +86,13 @@ action:
       message: "{{ state_attr('sensor.ialarmmk_sensor_health', 'summary') }}"
 ```
 
+## Compatibility
+
+Works through the iAlarm MK cloud, so it targets panels registered in the **iAlarm MK** app (ID + password).
+Tested on: **iAlarm MK7** (the panel reports `panel_type` 0, `panel_version` 104). Other models and firmware are
+unverified: if it works for you, please open an issue with your model and the `panel_type` / `panel_version` shown in
+the attributes of `sensor.ialarmmk_diagnostics`.
+
 ## Notes
 
 * The meaning of the zone state bits is inferred from the library's behavior: check `raw_state` while opening and

@@ -89,6 +89,13 @@ action:
       message: "{{ state_attr('sensor.ialarmmk_sensor_health', 'summary') }}"
 ```
 
+## Compatibilità
+
+Funziona tramite il cloud iAlarm MK, quindi è pensata per le centrali registrate nell'app **iAlarm MK** (ID + password).
+Testata su: **iAlarm MK7** (la centrale riporta `panel_type` 0, `panel_version` 104). Altri modelli e firmware non sono
+verificati: se funziona sul tuo, apri una issue indicando il modello e i valori `panel_type` / `panel_version` negli
+attributi di `sensor.ialarmmk_diagnostics`.
+
 ## Note
 
 * Il significato dei bit di stato delle zone è dedotto dal comportamento della libreria: controlla `raw_state` mentre
