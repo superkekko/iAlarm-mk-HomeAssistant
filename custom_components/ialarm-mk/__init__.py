@@ -136,7 +136,11 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         try:
             async with asyncio.timeout(60):
                 return await hass.async_add_executor_job(
-                    probe_local_panel, host, list(ports), username, password
+                    probe_local_panel,
+                    host,
+                    list(ports),
+                    call.data.get("username") or username,
+                    call.data.get("password") or password,
                 )
         except Exception as err:  # noqa: BLE001
             raise HomeAssistantError(f"local_probe: {type(err).__name__}: {err}") from err
@@ -150,6 +154,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
                 {
                     vol.Required("host"): cv.string,
                     vol.Optional("ports"): [cv.port],
+                    vol.Optional("username"): cv.string,
+                    vol.Optional("password"): cv.string,
                 }
             ),
             supports_response=SupportsResponse.ONLY,
