@@ -17,6 +17,7 @@
 from .pyialarmmk import iAlarmMkClient, iAlarmMkPushClient
 import asyncio
 import logging
+import socket
 import threading
 import time
 from logging import Logger
@@ -51,7 +52,24 @@ class iAlarmMkInterface:
     ZONE_LOSS = 1 << 5
 
     IALARMMK_P2P_DEFAULT_PORT = 18034
+    # Server cloud usato dall'app iAlarm MK (schermata "Server": ip.ialarm.it, porta 18034).
+    # Se il nome non si risolve si usa l'ultimo indirizzo IP noto.
+    IALARMMK_P2P_DEFAULT_HOSTNAME = "ip.ialarm.it"
     IALARMMK_P2P_DEFAULT_HOST = "47.91.74.102"
+
+    @classmethod
+    def _resolve_default_host(cls, logger=None) -> str:
+        try:
+            return socket.gethostbyname(cls.IALARMMK_P2P_DEFAULT_HOSTNAME)
+        except OSError as err:
+            if logger:
+                logger.debug(
+                    "iAlarm-MK unable to resolve %s (%s), using %s",
+                    cls.IALARMMK_P2P_DEFAULT_HOSTNAME,
+                    err,
+                    cls.IALARMMK_P2P_DEFAULT_HOST,
+                )
+            return cls.IALARMMK_P2P_DEFAULT_HOST
 
     def __init__(
         self,
@@ -64,7 +82,7 @@ class iAlarmMkInterface:
         logger : Logger =None,
     ):
         self.threadID = "iAlarmMK-Thread"
-        self.host = iAlarmMkInterface.IALARMMK_P2P_DEFAULT_HOST
+        self.host = iAlarmMkInterface._resolve_default_host(logger)
         self.port = iAlarmMkInterface.IALARMMK_P2P_DEFAULT_PORT
         self.uid = uid
         self.pwd = pwd
