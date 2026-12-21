@@ -21,10 +21,7 @@ from homeassistant.const import (
     CONF_USERNAME,
     Platform,
 )
-import voluptuous as vol
-
 from homeassistant.core import HomeAssistant, ServiceCall, SupportsResponse
-from homeassistant.helpers import config_validation as cv
 from homeassistant.exceptions import ConfigEntryNotReady, HomeAssistantError
 from homeassistant.helpers import issue_registry as ir
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
@@ -40,7 +37,7 @@ from .const import (
     EVENT_HISTORY_SIZE,
 )
 from .events import analyze_log, lang_of, normalize_log_entry
-from .utils import async_get_ialarmmk_mac, probe_local_panel
+from .utils import async_get_ialarmmk_mac
 
 PLATFORMS = [
     Platform.ALARM_CONTROL_PANEL,
@@ -126,38 +123,6 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
             SERVICE_DOMAIN,
             "get_log",
             _handle_get_log,
-            supports_response=SupportsResponse.ONLY,
-        )
-
-    async def _handle_local_probe(call: ServiceCall) -> dict:
-        """Controlla se la centrale risponde in rete locale (sola lettura)."""
-        host = call.data["host"]
-        ports = call.data.get("ports") or [8000, 18034, 80, 6668]
-        try:
-            async with asyncio.timeout(60):
-                return await hass.async_add_executor_job(
-                    probe_local_panel,
-                    host,
-                    list(ports),
-                    call.data.get("username") or username,
-                    call.data.get("password") or password,
-                )
-        except Exception as err:  # noqa: BLE001
-            raise HomeAssistantError(f"local_probe: {type(err).__name__}: {err}") from err
-
-    if not hass.services.has_service(SERVICE_DOMAIN, "local_probe"):
-        hass.services.async_register(
-            SERVICE_DOMAIN,
-            "local_probe",
-            _handle_local_probe,
-            schema=vol.Schema(
-                {
-                    vol.Required("host"): cv.string,
-                    vol.Optional("ports"): [cv.port],
-                    vol.Optional("username"): cv.string,
-                    vol.Optional("password"): cv.string,
-                }
-            ),
             supports_response=SupportsResponse.ONLY,
         )
 

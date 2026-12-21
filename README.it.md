@@ -92,6 +92,12 @@ action:
 ## Compatibilità
 
 Funziona tramite il cloud iAlarm MK, quindi è pensata per le centrali registrate nell'app **iAlarm MK** (ID + password).
+
+**Come si collega:** è la centrale stessa a collegarsi al server cloud del produttore **`ip.ialarm.it`** (attualmente
+`47.91.74.102`), porta TCP **18034** (lo stesso server e porta che l'app mostra nella schermata *Server*). Home Assistant
+si collega allo stesso server con ID e password della centrale. La centrale non ascolta su nessuna porta locale, quindi
+una modalità solo locale non è possibile: servono la connessione a internet e il servizio del produttore attivo. Il nome
+del server viene risolto all'avvio; se non si risolve, si usa l'ultimo IP noto.
 Testata su: **iAlarm MK7** (la centrale riporta `panel_type` 0, `panel_version` 104). Altri modelli e firmware non sono
 verificati: se funziona sul tuo, apri una issue indicando il modello e i valori `panel_type` / `panel_version` negli
 attributi di `sensor.ialarmmk_diagnostics`.

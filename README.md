@@ -89,6 +89,12 @@ action:
 ## Compatibility
 
 Works through the iAlarm MK cloud, so it targets panels registered in the **iAlarm MK** app (ID + password).
+
+**How it connects:** the panel itself connects out to the manufacturer's cloud server **`ip.ialarm.it`** (currently
+`47.91.74.102`), TCP port **18034** (the same server and port shown in the app under *Server*). Home Assistant connects to
+the same server with the panel ID and password. The panel does not listen on any local port, so a local-only mode is not
+possible: the internet connection and the manufacturer's service must be available. The hostname is resolved at startup;
+if it cannot be resolved, the last known IP is used.
 Tested on: **iAlarm MK7** (the panel reports `panel_type` 0, `panel_version` 104). Other models and firmware are
 unverified: if it works for you, please open an issue with your model and the `panel_type` / `panel_version` shown in
 the attributes of `sensor.ialarmmk_diagnostics`.
