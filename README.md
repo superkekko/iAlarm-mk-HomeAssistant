@@ -29,6 +29,7 @@ To see the sensors keep **"Monitor sensors status"** enabled (it can be changed 
 | `binary_sensor.<zone>_battery` | Sensor low battery (diagnostic) |
 | `sensor.ialarmmk_sensors_summary` | At-a-glance summary ("All closed", "1 open, 1 low battery") with a ready-made `markdown` table for Lovelace |
 | `sensor.ialarmmk_last_event` | Last message received from the panel, decoded (Italian/English), plus the last 20 events |
+| `event.ialarmmk_panel_events` | One event entity: every panel message appears here (and in the history) with the category as event type (`alarm`, `arm`, `battery`…) and `description`, `cid`, `zone_name` as attributes. Same data as the `ialarm-mk_event` bus event |
 | `sensor.ialarmmk_event_log` | Event log stored in the panel (the same list as the app), with zone/user |
 | `sensor.ialarmmk_sensor_health` | Sensors with problems: consecutive days without communication, low battery |
 | `sensor.ialarmmk_diagnostics` | Connection status with the panel, last error, panel version and configuration |
@@ -49,7 +50,7 @@ content: >
 
 ### Panel messages as triggers
 
-Every message received fires the `ialarm-mk_event` event with `category` (`alarm`, `tamper`, `fire`, `medical`, `panic`,
+The `event.ialarmmk_panel_events` entity can be used as a trigger too. Every message received also fires the `ialarm-mk_event` event with `category` (`alarm`, `tamper`, `fire`, `medical`, `panic`,
 `trouble`, `battery`, `power`, `comm`, `arm`, `disarm`, `bypass`, `test`, `info`), `description`, `cid` and the raw data:
 
 ```yaml

@@ -24,6 +24,7 @@ from homeassistant.const import (
 from homeassistant.core import HomeAssistant, ServiceCall, SupportsResponse
 from homeassistant.exceptions import ConfigEntryNotReady, HomeAssistantError
 from homeassistant.helpers import issue_registry as ir
+from homeassistant.helpers.dispatcher import async_dispatcher_send
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
 from homeassistant.util import dt as dt_util
 
@@ -34,6 +35,7 @@ from .const import (
     SERVICE_DOMAIN,
     ISSUE_MIN_LOSS_DAYS,
     ICON_URL,
+    SIGNAL_PANEL_EVENT,
     EVENT_HISTORY_SIZE,
 )
 from .events import analyze_log, lang_of, normalize_log_entry
@@ -44,6 +46,7 @@ PLATFORMS = [
     Platform.BINARY_SENSOR,
     Platform.SENSOR,
     Platform.SWITCH,
+    Platform.EVENT,
 ]
 _LOGGER = logging.getLogger(__name__)
 
@@ -231,6 +234,7 @@ class iAlarmMkDataUpdateCoordinator(DataUpdateCoordinator):
         self._schedule_log_refresh()
         _LOGGER.debug("iAlarm-MK event: %s", event)
         self.hass.bus.async_fire(EVENT_IALARM, {**event, "mac": self.mac})
+        async_dispatcher_send(self.hass, SIGNAL_PANEL_EVENT.format(self.mac), event)
 
     def _schedule_log_refresh(self) -> None:
         """Rilegge il registro della centrale poco dopo un nuovo evento (senza sovrapposizioni)."""

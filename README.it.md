@@ -31,6 +31,7 @@ dalle opzioni dell'integrazione).
 | `binary_sensor.<zona>_batteria` | Batteria scarica del sensore (diagnostica) |
 | `sensor.ialarmmk_sensors_summary` | Riepilogo a colpo d'occhio («Tutto chiuso», «1 aperti, 1 batteria scarica»), con tabella `markdown` pronta per Lovelace |
 | `sensor.ialarmmk_last_event` | Ultimo messaggio ricevuto dalla centrale, decodificato (italiano/inglese), con gli ultimi 20 eventi |
+| `event.ialarmmk_panel_events` | Entità evento: ogni messaggio della centrale compare qui (e nella cronologia) con la categoria come tipo di evento (`alarm`, `arm`, `battery`…) e `description`, `cid`, `zone_name` come attributi. Stessi dati dell'evento `ialarm-mk_event` sul bus |
 | `sensor.ialarmmk_event_log` | Registro eventi memorizzato nella centrale (lo stesso elenco dell'app), con zona/utente |
 | `sensor.ialarmmk_sensor_health` | Sensori con problemi: giorni consecutivi senza comunicazione, batteria scarica |
 | `sensor.ialarmmk_diagnostics` | Stato del collegamento con la centrale, ultimo errore, versione e configurazione della centrale |
@@ -51,7 +52,7 @@ content: >
 
 ### Messaggi della centrale come trigger
 
-Ogni messaggio ricevuto genera l'evento `ialarm-mk_event` con `category` (`alarm`, `tamper`, `fire`, `medical`, `panic`,
+Anche l'entità `event.ialarmmk_panel_events` può fare da trigger. Ogni messaggio ricevuto genera l'evento `ialarm-mk_event` con `category` (`alarm`, `tamper`, `fire`, `medical`, `panic`,
 `trouble`, `battery`, `power`, `comm`, `arm`, `disarm`, `bypass`, `test`, `info`), `description`, `cid` e i dati grezzi:
 
 ```yaml

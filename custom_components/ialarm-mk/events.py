@@ -167,6 +167,13 @@ def tr(lang: str, key: str) -> str:
     return STRINGS.get(lang, STRINGS["en"]).get(key, STRINGS["en"].get(key, key))
 
 
+# Categorie degli eventi della centrale (tipi dell'entità evento)
+CATEGORIES = [
+    "alarm", "tamper", "fire", "medical", "panic", "trouble", "battery", "power",
+    "comm", "arm", "disarm", "bypass", "test", "info", "other",
+]
+
+
 # --- Decodifica stato zona ----------------------------------------------------
 def decode_zone_state(value: Any) -> dict[str, Any]:
     """Scompone il valore grezzo di una zona nei suoi flag e in uno stato sintetico."""

@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.2.0
+- Nuova entità evento `event.ialarmmk_panel_events`: ogni messaggio della centrale compare nell'elenco entità e nella cronologia (tipo = categoria).
+
 ## 1.1.1
 - Il server cloud viene risolto dal nome usato dall'app (`ip.ialarm.it`, porta 18034) con ripiego sull'ultimo IP noto (47.91.74.102).
 - README: sezione Compatibilità (testata su iAlarm MK7) e spiegazione di come si collega la centrale.

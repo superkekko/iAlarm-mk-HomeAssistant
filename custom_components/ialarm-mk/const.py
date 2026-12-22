@@ -17,3 +17,6 @@ ISSUE_MIN_LOSS_DAYS = 3
 
 # Logo servito da Home Assistant (immagine del pannello allarme)
 ICON_URL = "/ialarm_mk_static/icon.png"
+
+# Segnale interno per l'entità evento (formattato con il MAC della centrale)
+SIGNAL_PANEL_EVENT = DOMAIN + "_panel_event_{}"
