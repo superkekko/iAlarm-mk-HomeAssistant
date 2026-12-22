@@ -1,4 +1,4 @@
-<p align="center"><img src="custom_components/ialarm-mk/brand/icon@2x.png" width="160" alt="iAlarm MK"></p>
+<p align="center"><img src="custom_components/ialarm_mk/brand/icon@2x.png" width="160" alt="iAlarm MK"></p>
 
 🇮🇹 Italiano · [🇬🇧 English](README.md)
 
@@ -16,7 +16,7 @@ in tempo reale (push).
 **HACS (repository personalizzato)** — HACS → ⋮ → *Repository personalizzati* → aggiungi
 `https://github.com/superkekko/ialarm-mk-homeassistant` come *Integrazione*, installa e riavvia Home Assistant.
 
-**Manuale** — copia la cartella `custom_components/ialarm-mk` in `config/custom_components/` e riavvia.
+**Manuale** — copia la cartella `custom_components/ialarm_mk` in `config/custom_components/` e riavvia.
 
 Poi: *Impostazioni → Dispositivi e servizi → Aggiungi integrazione → iAlarm-MK* (l'integrazione compare come «iAlarm-MK»), inserendo l'**ID centralina** e la
 password dell'app iAlarm MK. Per vedere i sensori lascia attiva l'opzione **«Controlla lo stato sensori»** (modificabile in seguito
@@ -31,7 +31,7 @@ dalle opzioni dell'integrazione).
 | `binary_sensor.<zona>_batteria` | Batteria scarica del sensore (diagnostica) |
 | `sensor.ialarmmk_sensors_summary` | Riepilogo a colpo d'occhio («Tutto chiuso», «1 aperti, 1 batteria scarica»), con tabella `markdown` pronta per Lovelace |
 | `sensor.ialarmmk_last_event` | Ultimo messaggio ricevuto dalla centrale, decodificato (italiano/inglese), con gli ultimi 20 eventi |
-| `event.ialarmmk_panel_events` | Entità evento: ogni messaggio della centrale compare qui (e nella cronologia) con la categoria come tipo di evento (`alarm`, `arm`, `battery`…) e `description`, `cid`, `zone_name` come attributi. Stessi dati dell'evento `ialarm-mk_event` sul bus |
+| `event.ialarmmk_panel_events` | Entità evento: ogni messaggio della centrale compare qui (e nella cronologia) con la categoria come tipo di evento (`alarm`, `arm`, `battery`…) e `description`, `cid`, `zone_name` come attributi. Stessi dati dell'evento `ialarm_mk_event` sul bus |
 | `sensor.ialarmmk_event_log` | Registro eventi memorizzato nella centrale (lo stesso elenco dell'app), con zona/utente |
 | `sensor.ialarmmk_sensor_health` | Sensori con problemi: giorni consecutivi senza comunicazione, batteria scarica |
 | `sensor.ialarmmk_diagnostics` | Stato del collegamento con la centrale, ultimo errore, versione e configurazione della centrale |
@@ -52,13 +52,13 @@ content: >
 
 ### Messaggi della centrale come trigger
 
-Anche l'entità `event.ialarmmk_panel_events` può fare da trigger. Ogni messaggio ricevuto genera l'evento `ialarm-mk_event` con `category` (`alarm`, `tamper`, `fire`, `medical`, `panic`,
+Anche l'entità `event.ialarmmk_panel_events` può fare da trigger. Ogni messaggio ricevuto genera l'evento `ialarm_mk_event` con `category` (`alarm`, `tamper`, `fire`, `medical`, `panic`,
 `trouble`, `battery`, `power`, `comm`, `arm`, `disarm`, `bypass`, `test`, `info`), `description`, `cid` e i dati grezzi:
 
 ```yaml
 trigger:
   - platform: event
-    event_type: ialarm-mk_event
+    event_type: ialarm_mk_event
     event_data:
       category: tamper
 action:
@@ -114,14 +114,14 @@ attributi di `sensor.ialarmmk_diagnostics`.
 ## Contribuire
 
 Il ramo `main` è protetto: le modifiche arrivano tramite **pull request** e richiedono l'approvazione del proprietario (vedi `.github/CODEOWNERS` e `.github/ruleset-main.json`).
-Apri una *issue* per bug o richieste, allegando i log di debug (`logger: custom_components.ialarm-mk: debug`) senza
+Apri una *issue* per bug o richieste, allegando i log di debug (`logger: custom_components.ialarm_mk: debug`) senza
 password o ID centralina.
 
 ## Licenza e crediti
 
 * Codice dell'integrazione: **MIT** — © 2025 ServiceA3, © 2026 superkekko (modifiche). Vedi [LICENSE](LICENSE).
-* Libreria `custom_components/ialarm-mk/libpyialarmmk`: **GNU GPL v3** — © 2022 ServiceA3, © 2018 Andrea Tuccia, con
-  modifiche del 2026. Vedi [la licenza](custom_components/ialarm-mk/libpyialarmmk/LICENSE). Poiché l'integrazione include
+* Libreria `custom_components/ialarm_mk/libpyialarmmk`: **GNU GPL v3** — © 2022 ServiceA3, © 2018 Andrea Tuccia, con
+  modifiche del 2026. Vedi [la licenza](custom_components/ialarm_mk/libpyialarmmk/LICENSE). Poiché l'integrazione include
   e usa questa libreria, la distribuzione dell'insieme deve rispettare anche i termini della GPLv3 (conservare le note di
   copyright e le licenze, indicare le modifiche, rendere disponibile il sorgente).
 * Il logo iAlarm MK è marchio dei rispettivi titolari ed è usato solo per identificare il prodotto; non è coperto dalle

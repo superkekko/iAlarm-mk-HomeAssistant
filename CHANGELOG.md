@@ -1,6 +1,7 @@
 # Changelog
 
 ## 1.2.0
+- **Cambio dominio: `ialarm-mk` → `ialarm_mk`** (cartella, entry config, evento `ialarm_mk_event`). Per far funzionare le icone/brand di HA. Richiede di rimuovere e riconfigurare l'integrazione: entity_id e automazioni sui vecchi dati vanno ricontrollati.
 - Nuova entità evento `event.ialarmmk_panel_events`: ogni messaggio della centrale compare nell'elenco entità e nella cronologia (tipo = categoria).
 
 ## 1.1.1

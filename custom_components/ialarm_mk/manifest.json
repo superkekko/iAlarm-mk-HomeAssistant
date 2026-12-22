@@ -1,5 +1,5 @@
 {
-  "domain": "ialarm-mk",
+  "domain": "ialarm_mk",
   "name": "iAlarm-MK Integration",
   "documentation": "https://github.com/superkekko/ialarm-mk-homeassistant",
   "codeowners": [
@@ -12,7 +12,7 @@
   "config_flow": true,
   "iot_class": "cloud_push",
   "loggers": [
-    "ialarm-mk"
+    "ialarm_mk"
   ],
   "version": "1.2.0",
   "dependencies": [

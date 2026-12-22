@@ -119,8 +119,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
             "entries": entries,
         }
 
-    # Il dominio "ialarm-mk" contiene un trattino e non è valido come dominio di azione
-    # (<domain>.<name>): l'azione viene quindi registrata come "ialarm_mk.get_log".
+    # Il dominio coincide con SERVICE_DOMAIN: l'azione è
+    # "ialarm_mk.get_log".
     if not hass.services.has_service(SERVICE_DOMAIN, "get_log"):
         hass.services.async_register(
             SERVICE_DOMAIN,
@@ -130,7 +130,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         )
 
     entry.async_create_background_task(
-        hass, _initial_log(coordinator), "ialarm-mk initial log"
+        hass, _initial_log(coordinator), "ialarm_mk initial log"
     )
 
     return True
@@ -249,7 +249,7 @@ class iAlarmMkDataUpdateCoordinator(DataUpdateCoordinator):
             finally:
                 self._log_refresh_scheduled = False
 
-        self.hass.async_create_background_task(_later(), "ialarm-mk log refresh")
+        self.hass.async_create_background_task(_later(), "ialarm_mk log refresh")
 
     async def async_refresh_log(self) -> list[dict]:
         """Legge e normalizza il registro eventi della centrale."""
