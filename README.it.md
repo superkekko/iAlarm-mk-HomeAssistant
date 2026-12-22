@@ -113,7 +113,7 @@ attributi di `sensor.ialarmmk_diagnostics`.
 
 ## Contribuire
 
-Il ramo `main` è protetto: le modifiche arrivano tramite **pull request** e richiedono l'approvazione del proprietario (vedi `.github/CODEOWNERS` e `.github/ruleset-main.json`).
+Il ramo `main` è protetto: le modifiche arrivano tramite **pull request** e richiedono l'approvazione del proprietario (vedi `.github/CODEOWNERS`).
 Apri una *issue* per bug o richieste, allegando i log di debug (`logger: custom_components.ialarm_mk: debug`) senza
 password o ID centralina.
 

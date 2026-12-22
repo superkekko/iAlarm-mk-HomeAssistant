@@ -111,7 +111,7 @@ the attributes of `sensor.ialarmmk_diagnostics`.
 ## Contributing
 
 The `main` branch is protected: changes come through **pull requests** and need the owner's approval (see
-`.github/CODEOWNERS` and `.github/ruleset-main.json`). Open an *issue* for bugs or requests, attaching debug logs
+`.github/CODEOWNERS`). Open an *issue* for bugs or requests, attaching debug logs
 (`logger: custom_components.ialarm_mk: debug`) without password or panel ID.
 
 ## License and credits
